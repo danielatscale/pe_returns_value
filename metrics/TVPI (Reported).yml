@@ -1,0 +1,14 @@
+unique_name: TVPI (Reported)
+object_type: metric
+label: TVPI (Reported)
+description: Materialized net TVPI (multiple).
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_fund_performance
+column: tvpi_net
+folder: Fund Performance
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_date

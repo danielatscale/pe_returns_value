@@ -1,0 +1,15 @@
+unique_name: Cumulative Distributed
+object_type: metric
+label: Cumulative Distributed
+description: 'Cumulative distributions to date. Balance: semi-additive (last non-empty over date; sum
+  across funds).'
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_fund_nav
+column: cumulative_distributed_usd
+folder: Fund Balances
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_nav_date

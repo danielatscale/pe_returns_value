@@ -1,0 +1,10 @@
+unique_name: Realized Gain
+object_type: metric
+label: Realized Gain
+description: Realized proceeds minus invested capital, realized deals only. Additive across deals.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_deal
+column: realized_gain_usd
+folder: Deal Economics

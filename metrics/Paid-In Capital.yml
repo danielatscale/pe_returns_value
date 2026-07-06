@@ -1,0 +1,15 @@
+unique_name: Paid-In Capital
+object_type: metric
+label: Paid-In Capital
+description: 'Paid-in capital (called + fees). Balance: semi-additive (last non-empty over date; sum across
+  funds).'
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_fund_nav
+column: paid_in_capital_usd
+folder: Fund Balances
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_nav_date

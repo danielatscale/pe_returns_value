@@ -1,0 +1,10 @@
+unique_name: Revenue
+object_type: metric
+label: Revenue
+description: Quarterly revenue. Additive flow.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_company_financials
+column: revenue_usd
+folder: Company Financials

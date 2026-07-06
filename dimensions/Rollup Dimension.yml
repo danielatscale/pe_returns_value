@@ -1,0 +1,29 @@
+unique_name: Rollup Dimension
+object_type: dimension
+label: Rollup Dimension
+is_degenerate: true
+description: 'Pooled-return rollup grouping: Firm / Vintage / Strategy and its members.'
+hierarchies:
+- unique_name: Rollup Hierarchy
+  label: Rollup Hierarchy
+  description: Rollup Level > Rollup Key.
+  folder: Rollup Attributes
+  levels:
+  - unique_name: Rollup Level
+  - unique_name: Rollup Key
+level_attributes:
+- unique_name: Rollup Level
+  label: Rollup Level
+  description: Rollup grouping level (Firm / Vintage / Strategy).
+  dataset: fact_fund_performance_rollup
+  key_columns:
+  - rollup_level
+  name_column: rollup_level
+- unique_name: Rollup Key
+  label: Rollup Key
+  description: Rollup member (e.g. a vintage year, a strategy, or the whole firm).
+  dataset: fact_fund_performance_rollup
+  key_columns:
+  - rollup_level
+  - rollup_key
+  name_column: rollup_key

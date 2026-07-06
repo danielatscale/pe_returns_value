@@ -1,0 +1,10 @@
+unique_name: Operating Profit
+object_type: metric
+label: Operating Profit
+description: Quarterly operating profit. Additive flow.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_company_financials
+column: operating_profit_usd
+folder: Company Financials

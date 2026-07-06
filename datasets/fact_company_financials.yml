@@ -1,0 +1,27 @@
+unique_name: fact_company_financials
+object_type: dataset
+label: fact_company_financials
+description: 'Quarterly portfolio-company financials: flows (additive) and balances (semi-additive).'
+connection_id: pe_returns_value_creation_connection
+table: fact_company_financials
+columns:
+- name: fin_id
+  data_type: long
+- name: company_id
+  data_type: long
+- name: snapshot_date
+  data_type: date
+- name: revenue_usd
+  data_type: decimal(18,2)
+- name: ebitda_usd
+  data_type: decimal(18,2)
+- name: operating_profit_usd
+  data_type: decimal(18,2)
+- name: net_debt_usd
+  data_type: decimal(18,2)
+- name: ev_ebitda_multiple
+  data_type: double
+- name: enterprise_value_usd
+  data_type: decimal(18,2)
+- name: equity_value_usd
+  data_type: decimal(18,2)

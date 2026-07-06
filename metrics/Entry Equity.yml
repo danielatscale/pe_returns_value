@@ -1,0 +1,10 @@
+unique_name: Entry Equity
+object_type: metric
+label: Entry Equity
+description: Equity value at entry. Additive across deals.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_deal
+column: entry_equity_usd
+folder: Deal Economics

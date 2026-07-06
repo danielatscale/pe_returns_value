@@ -1,0 +1,14 @@
+unique_name: DPI (Reported)
+object_type: metric
+label: DPI (Reported)
+description: Materialized net DPI (multiple).
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_fund_performance
+column: dpi_net
+folder: Fund Performance
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_date

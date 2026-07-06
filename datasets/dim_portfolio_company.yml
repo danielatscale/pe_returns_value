@@ -1,0 +1,23 @@
+unique_name: dim_portfolio_company
+object_type: dataset
+label: dim_portfolio_company
+description: Portfolio company master with sector, geography, stage, and status.
+connection_id: pe_returns_value_creation_connection
+table: dim_portfolio_company
+columns:
+- name: company_id
+  data_type: long
+- name: company_name
+  data_type: string
+- name: sector_name
+  data_type: string
+- name: geography_name
+  data_type: string
+- name: stage
+  data_type: string
+- name: company_status
+  data_type: string
+- name: entry_date
+  data_type: date
+- name: exit_date
+  data_type: date

@@ -1,0 +1,10 @@
+unique_name: Entry EBITDA
+object_type: metric
+label: Entry EBITDA
+description: Annual EBITDA at entry (deal basis). Additive across deals.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_deal
+column: entry_ebitda_usd
+folder: Deal Economics

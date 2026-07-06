@@ -1,0 +1,14 @@
+unique_name: Enterprise Value
+object_type: metric
+label: Enterprise Value
+description: 'Enterprise value balance. Balance: semi-additive (last non-empty over date).'
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_company_financials
+column: enterprise_value_usd
+folder: Company Financials
+semi_additive:
+  position: last
+  relationships:
+  - fact_company_financials_date

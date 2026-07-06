@@ -1,0 +1,14 @@
+unique_name: Pooled Net IRR
+object_type: metric
+label: Pooled Net IRR
+description: Pooled net IRR (%) for the rollup member (Firm/Vintage/Strategy).
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_fund_performance_rollup
+column: pooled_irr_net_pct
+folder: Pooled Returns
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_rollup_date

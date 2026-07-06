@@ -1,0 +1,10 @@
+unique_name: Capital Called
+object_type: metric
+label: Capital Called
+description: Capital called from LPs in the period (positive outflow). Additive flow.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_fund_cashflow
+column: capital_call_usd
+folder: Capital Flows

@@ -1,0 +1,8 @@
+unique_name: Revenue Prior Year
+object_type: metric_calc
+label: Revenue Prior Year
+description: Revenue for the same quarter one year prior.
+expression: CASE WHEN ISEMPTY([Measures].[Revenue]) THEN NULL ELSE (ParallelPeriod([Date Dimension].[Date
+  Hierarchy].[Year], 1, [Date Dimension].[Date Hierarchy].CurrentMember), [Measures].[Revenue]) END
+format: $#,##0
+folder: Time Intelligence

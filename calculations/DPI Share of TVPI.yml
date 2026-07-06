@@ -1,0 +1,7 @@
+unique_name: DPI Share of TVPI
+object_type: metric_calc
+label: DPI Share of TVPI
+description: 'Realized share of total value: distributed / (distributed + NAV).'
+expression: ([Measures].[Cumulative Distributed] / ([Measures].[Cumulative Distributed] + [Measures].[NAV]))
+format: percent
+folder: Fund Ratios

@@ -1,0 +1,10 @@
+unique_name: Net Cash Flow
+object_type: metric
+label: Net Cash Flow
+description: Net LP cash flow (calls negative, distributions positive). Additive flow.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_fund_cashflow
+column: amount_usd
+folder: Capital Flows

@@ -1,0 +1,10 @@
+unique_name: Entry Revenue
+object_type: metric
+label: Entry Revenue
+description: Annual revenue at entry (deal basis). Additive across deals.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_deal
+column: entry_revenue_usd
+folder: Deal Economics

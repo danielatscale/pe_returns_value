@@ -1,0 +1,8 @@
+unique_name: Revenue YoY Growth %
+object_type: metric_calc
+label: Revenue YoY Growth %
+description: Year-over-year growth of Revenue versus the same quarter one year prior.
+expression: CASE WHEN ISEMPTY([Measures].[Revenue Prior Year]) THEN NULL ELSE ([Measures].[Revenue] -
+  [Measures].[Revenue Prior Year]) / [Measures].[Revenue Prior Year] END
+format: percent
+folder: Time Intelligence

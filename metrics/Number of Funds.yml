@@ -1,0 +1,14 @@
+unique_name: Number of Funds
+object_type: metric
+label: Number of Funds
+description: Number of funds in the rollup member. Semi-additive over time (last non-empty).
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0'
+dataset: fact_fund_performance_rollup
+column: n_funds
+folder: Pooled Returns
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_rollup_date

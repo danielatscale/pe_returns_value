@@ -1,0 +1,10 @@
+unique_name: EBITDA
+object_type: metric
+label: EBITDA
+description: Quarterly EBITDA. Additive flow.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_company_financials
+column: ebitda_usd
+folder: Company Financials

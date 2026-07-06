@@ -1,0 +1,10 @@
+unique_name: Committed Capital
+object_type: metric
+label: Committed Capital
+description: Total committed capital across funds. Additive across funds.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_fund
+column: committed_capital_usd
+folder: Capital Flows

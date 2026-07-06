@@ -1,0 +1,23 @@
+unique_name: fact_fund_performance
+object_type: dataset
+label: fact_fund_performance
+description: 'Quarterly per-fund performance: IRR (net/gross) and materialized ratios.'
+connection_id: pe_returns_value_creation_connection
+table: fact_fund_performance
+columns:
+- name: fund_id
+  data_type: long
+- name: snapshot_date
+  data_type: date
+- name: irr_net_pct
+  data_type: double
+- name: irr_gross_pct
+  data_type: double
+- name: moic_gross
+  data_type: double
+- name: tvpi_net
+  data_type: double
+- name: dpi_net
+  data_type: double
+- name: rvpi_net
+  data_type: double

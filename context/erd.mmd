@@ -1,0 +1,123 @@
+erDiagram
+    dim_fund ||--o{ dim_deal : "invests via"
+    dim_portfolio_company ||--o{ dim_deal : "held via"
+    dim_sector ||--o{ dim_portfolio_company : "classifies"
+    dim_geography ||--o{ dim_portfolio_company : "located in"
+    dim_fund ||--o{ fact_fund_cashflow : "calls/distributes"
+    dim_date ||--o{ fact_fund_cashflow : "on"
+    dim_fund ||--o{ fact_fund_nav : "valued"
+    dim_date ||--o{ fact_fund_nav : "as of"
+    dim_fund ||--o{ fact_fund_performance : "performance of"
+    dim_date ||--o{ fact_fund_performance : "as of"
+    dim_date ||--o{ fact_fund_performance_rollup : "as of"
+    dim_portfolio_company ||--o{ fact_company_financials : "financials of"
+    dim_date ||--o{ fact_company_financials : "as of"
+
+    dim_date {
+        date date_id PK
+        bigint year_num
+        bigint quarter_num
+        string quarter_name
+        bigint year_quarter
+        bigint month_num
+        boolean is_year_end
+    }
+    dim_sector {
+        string sector_name PK
+        boolean is_growth_sector
+        double typical_entry_margin_pct
+    }
+    dim_geography {
+        string geography_name PK
+        string region
+    }
+    dim_fund {
+        bigint fund_id PK
+        string fund_name
+        bigint vintage_year
+        string strategy
+        string geography_focus
+        decimal committed_capital_usd
+        date inception_date
+        string fund_status
+    }
+    dim_portfolio_company {
+        bigint company_id PK
+        string company_name
+        string sector_name FK
+        string geography_name FK
+        string stage
+        string company_status
+        date entry_date
+        date exit_date
+    }
+    dim_deal {
+        bigint deal_id PK
+        bigint fund_id FK
+        bigint company_id FK
+        date entry_date
+        date exit_date
+        string deal_status
+        double ownership_pct
+        decimal invested_capital_usd
+        decimal entry_revenue_usd
+        decimal entry_ebitda_usd
+        double entry_ev_ebitda_multiple
+        decimal entry_ev_usd
+        decimal entry_net_debt_usd
+        decimal entry_equity_usd
+        decimal realized_proceeds_usd
+    }
+    fact_fund_cashflow {
+        bigint cashflow_id PK
+        bigint fund_id FK
+        date cashflow_date FK
+        string flow_type
+        decimal amount_usd
+    }
+    fact_fund_nav {
+        bigint fund_id FK
+        date snapshot_date FK
+        decimal cumulative_called_usd
+        decimal cumulative_fees_usd
+        decimal paid_in_capital_usd
+        decimal cumulative_distributed_usd
+        decimal nav_usd
+        decimal unfunded_commitment_usd
+    }
+    fact_fund_performance {
+        bigint fund_id FK
+        date snapshot_date FK
+        double irr_net_pct
+        double irr_gross_pct
+        double moic_gross
+        double tvpi_net
+        double dpi_net
+        double rvpi_net
+    }
+    fact_fund_performance_rollup {
+        bigint rollup_id PK
+        string rollup_level
+        string rollup_key
+        date snapshot_date FK
+        double pooled_irr_net_pct
+        double pooled_irr_gross_pct
+        double pooled_tvpi_net
+        double pooled_dpi_net
+        decimal paid_in_capital_usd
+        decimal cumulative_distributed_usd
+        decimal nav_usd
+        bigint n_funds
+    }
+    fact_company_financials {
+        bigint fin_id PK
+        bigint company_id FK
+        date snapshot_date FK
+        decimal revenue_usd
+        decimal ebitda_usd
+        decimal operating_profit_usd
+        decimal net_debt_usd
+        double ev_ebitda_multiple
+        decimal enterprise_value_usd
+        decimal equity_value_usd
+    }

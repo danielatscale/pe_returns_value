@@ -1,0 +1,14 @@
+unique_name: MOIC (Reported)
+object_type: metric
+label: MOIC (Reported)
+description: Materialized gross MOIC (multiple).
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_fund_performance
+column: moic_gross
+folder: Fund Performance
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_date

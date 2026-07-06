@@ -1,0 +1,14 @@
+unique_name: Gross IRR
+object_type: metric
+label: Gross IRR
+description: Gross IRR-to-date (%). Semi-additive over time; use pooled across funds.
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_fund_performance
+column: irr_gross_pct
+folder: Fund Performance
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_date

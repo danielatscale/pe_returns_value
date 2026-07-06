@@ -1,0 +1,15 @@
+unique_name: NAV
+object_type: metric
+label: NAV
+description: 'Net asset value (residual value). Balance: semi-additive (last non-empty over date; sum
+  across funds).'
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_fund_nav
+column: nav_usd
+folder: Fund Balances
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_nav_date

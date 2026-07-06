@@ -1,0 +1,7 @@
+unique_name: Realized MOIC
+object_type: metric_calc
+label: Realized MOIC
+description: 'Realized gross multiple: realized proceeds / invested capital on realized deals.'
+expression: ([Measures].[Realized Proceeds] / [Measures].[Invested Capital Realized])
+format: '#,##0.00'
+folder: Deal Economics

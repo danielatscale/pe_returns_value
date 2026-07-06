@@ -1,0 +1,23 @@
+unique_name: fact_fund_nav
+object_type: dataset
+label: fact_fund_nav
+description: Quarterly fund balances (semi-additive; last non-empty over snapshot date).
+connection_id: pe_returns_value_creation_connection
+table: fact_fund_nav
+columns:
+- name: fund_id
+  data_type: long
+- name: snapshot_date
+  data_type: date
+- name: cumulative_called_usd
+  data_type: decimal(18,2)
+- name: cumulative_fees_usd
+  data_type: decimal(18,2)
+- name: paid_in_capital_usd
+  data_type: decimal(18,2)
+- name: cumulative_distributed_usd
+  data_type: decimal(18,2)
+- name: nav_usd
+  data_type: decimal(18,2)
+- name: unfunded_commitment_usd
+  data_type: decimal(18,2)

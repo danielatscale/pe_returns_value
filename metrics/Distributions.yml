@@ -1,0 +1,10 @@
+unique_name: Distributions
+object_type: metric
+label: Distributions
+description: Distributions paid to LPs in the period. Additive flow.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_fund_cashflow
+column: distribution_usd
+folder: Capital Flows

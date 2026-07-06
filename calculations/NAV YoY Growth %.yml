@@ -1,0 +1,8 @@
+unique_name: NAV YoY Growth %
+object_type: metric_calc
+label: NAV YoY Growth %
+description: Year-over-year growth of NAV versus the same quarter one year prior.
+expression: CASE WHEN ISEMPTY([Measures].[NAV Prior Year]) THEN NULL ELSE ([Measures].[NAV] - [Measures].[NAV
+  Prior Year]) / [Measures].[NAV Prior Year] END
+format: percent
+folder: Time Intelligence

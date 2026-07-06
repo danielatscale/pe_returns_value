@@ -1,0 +1,7 @@
+unique_name: TVPI
+object_type: metric_calc
+label: TVPI
+description: 'Total value to paid-in: (distributed + NAV) / paid-in capital.'
+expression: ([Measures].[Cumulative Distributed] + [Measures].[NAV]) / [Measures].[Paid-In Capital]
+format: '#,##0.00'
+folder: Fund Ratios

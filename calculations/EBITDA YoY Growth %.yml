@@ -1,0 +1,8 @@
+unique_name: EBITDA YoY Growth %
+object_type: metric_calc
+label: EBITDA YoY Growth %
+description: Year-over-year growth of EBITDA versus the same quarter one year prior.
+expression: CASE WHEN ISEMPTY([Measures].[EBITDA Prior Year]) THEN NULL ELSE ([Measures].[EBITDA] - [Measures].[EBITDA
+  Prior Year]) / [Measures].[EBITDA Prior Year] END
+format: percent
+folder: Time Intelligence

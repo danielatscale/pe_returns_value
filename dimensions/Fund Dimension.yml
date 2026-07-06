@@ -1,0 +1,72 @@
+unique_name: Fund Dimension
+object_type: dimension
+label: Fund Dimension
+type: standard
+description: Funds by strategy, vintage, geography focus, and status.
+hierarchies:
+- unique_name: Strategy Hierarchy
+  label: Strategy Hierarchy
+  description: Strategy > Fund.
+  folder: Fund Attributes
+  levels:
+  - unique_name: Strategy
+  - unique_name: Fund
+- unique_name: Vintage Hierarchy
+  label: Vintage Hierarchy
+  description: Vintage year > Fund.
+  folder: Fund Attributes
+  levels:
+  - unique_name: Vintage Year
+  - unique_name: Fund
+- unique_name: Geography Focus Hierarchy
+  label: Geography Focus Hierarchy
+  description: Geography focus > Fund.
+  folder: Fund Attributes
+  levels:
+  - unique_name: Geography Focus
+  - unique_name: Fund
+- unique_name: Fund Status Hierarchy
+  label: Fund Status Hierarchy
+  description: Fund status > Fund.
+  folder: Fund Attributes
+  levels:
+  - unique_name: Fund Status
+  - unique_name: Fund
+level_attributes:
+- unique_name: Fund
+  label: Fund
+  description: Individual fund.
+  dataset: dim_fund
+  is_unique_key: true
+  key_columns:
+  - fund_id
+  name_column: fund_name
+- unique_name: Strategy
+  label: Strategy
+  description: Investment strategy.
+  dataset: dim_fund
+  key_columns:
+  - strategy
+  name_column: strategy
+- unique_name: Vintage Year
+  label: Vintage Year
+  description: Fund vintage year.
+  dataset: dim_fund
+  key_columns:
+  - vintage_year
+  name_column: vintage_year
+  sort_column: vintage_year
+- unique_name: Geography Focus
+  label: Geography Focus
+  description: Fund geographic focus.
+  dataset: dim_fund
+  key_columns:
+  - geography_focus
+  name_column: geography_focus
+- unique_name: Fund Status
+  label: Fund Status
+  description: Fund lifecycle status (Investing / Harvesting / Realized).
+  dataset: dim_fund
+  key_columns:
+  - fund_status
+  name_column: fund_status

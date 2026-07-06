@@ -1,0 +1,124 @@
+# data_profile.yaml — pe_returns_value_creation
+# Column-level profile (Tabular Data Profile style). Types are the Databricks/Delta
+# target types. 'additivity' tags guide the AtScale semantic model. Generated 2026-07-06, seed 42.
+dataset: pe_returns_value_creation
+tables:
+  - name: dim_date
+    row_count: 54
+    columns:
+      - {name: date_id, type: DATE, nulls: 0, distinct: 54, min: 2013-03-31, max: 2026-06-30}
+      - {name: year_num, type: BIGINT, nulls: 0, distinct: 14, min: 2013.0, max: 2026.0}
+      - {name: quarter_num, type: BIGINT, nulls: 0, distinct: 4, min: 1.0, max: 4.0}
+      - {name: quarter_name, type: STRING, nulls: 0, distinct: 54}
+      - {name: year_quarter, type: BIGINT, nulls: 0, distinct: 54, min: 20131.0, max: 20262.0}
+      - {name: month_num, type: BIGINT, nulls: 0, distinct: 4, min: 3.0, max: 12.0}
+      - {name: is_year_end, type: BOOLEAN, nulls: 0, distinct: 2}
+  - name: dim_sector
+    row_count: 10
+    columns:
+      - {name: sector_name, type: STRING, nulls: 0, distinct: 10}
+      - {name: is_growth_sector, type: BOOLEAN, nulls: 0, distinct: 2}
+      - {name: typical_entry_margin_pct, type: DOUBLE, nulls: 0, distinct: 10, min: 16.0, max: 55.0}
+  - name: dim_geography
+    row_count: 4
+    columns:
+      - {name: geography_name, type: STRING, nulls: 0, distinct: 4}
+      - {name: region, type: STRING, nulls: 0, distinct: 3}
+  - name: dim_fund
+    row_count: 15
+    columns:
+      - {name: fund_id, type: BIGINT, nulls: 0, distinct: 15, min: 1.0, max: 15.0}
+      - {name: fund_name, type: STRING, nulls: 0, distinct: 15}
+      - {name: vintage_year, type: BIGINT, nulls: 0, distinct: 11, min: 2013.0, max: 2023.0}
+      - {name: strategy, type: STRING, nulls: 0, distinct: 3}
+      - {name: geography_focus, type: STRING, nulls: 0, distinct: 3}
+      - {name: committed_capital_usd, type: DECIMAL(18,2), nulls: 0, distinct: 11, min: 2000000000.0, max: 17000000000.0}
+      - {name: inception_date, type: DATE, nulls: 0, distinct: 11, min: 2013-03-31, max: 2023-03-31}
+      - {name: fund_status, type: STRING, nulls: 0, distinct: 3}
+  - name: dim_portfolio_company
+    row_count: 209
+    columns:
+      - {name: company_id, type: BIGINT, nulls: 0, distinct: 209, min: 1.0, max: 209.0}
+      - {name: company_name, type: STRING, nulls: 0, distinct: 209}
+      - {name: sector_name, type: STRING, nulls: 0, distinct: 10}
+      - {name: geography_name, type: STRING, nulls: 0, distinct: 4}
+      - {name: stage, type: STRING, nulls: 0, distinct: 5}
+      - {name: company_status, type: STRING, nulls: 0, distinct: 2}
+      - {name: entry_date, type: DATE, nulls: 0, distinct: 51, min: 2013-03-31, max: 2026-03-31}
+      - {name: exit_date, type: DATE, nulls: 111, distinct: 29, min: 2017-09-30, max: 2026-03-31}
+  - name: dim_deal
+    row_count: 209
+    columns:
+      - {name: deal_id, type: BIGINT, nulls: 0, distinct: 209, min: 1.0, max: 209.0}
+      - {name: fund_id, type: BIGINT, nulls: 0, distinct: 15, min: 1.0, max: 15.0}
+      - {name: company_id, type: BIGINT, nulls: 0, distinct: 209, min: 1.0, max: 209.0}
+      - {name: entry_date, type: DATE, nulls: 0, distinct: 51, min: 2013-03-31, max: 2026-03-31}
+      - {name: exit_date, type: DATE, nulls: 111, distinct: 29, min: 2017-09-30, max: 2026-03-31}
+      - {name: deal_status, type: STRING, nulls: 0, distinct: 2}
+      - {name: ownership_pct, type: DOUBLE, nulls: 0, distinct: 172, min: 30.1, max: 90.4}
+      - {name: invested_capital_usd, type: DECIMAL(18,2), nulls: 0, distinct: 209, min: 22149362.61, max: 1746366195.91}
+      - {name: entry_revenue_usd, type: DECIMAL(18,2), nulls: 0, distinct: 209, min: 63780104.95, max: 895025328.86}
+      - {name: entry_ebitda_usd, type: DECIMAL(18,2), nulls: 0, distinct: 209, min: 12023971.45, max: 301361857.55}
+      - {name: entry_ev_ebitda_multiple, type: DOUBLE, nulls: 0, distinct: 195, min: 8.02, max: 21.97}
+      - {name: entry_ev_usd, type: DECIMAL(18,2), nulls: 0, distinct: 209, min: 133413122.73, max: 4796039494.13}
+      - {name: entry_net_debt_usd, type: DECIMAL(18,2), nulls: 0, distinct: 209, min: 52122622.13, max: 2821269192.6}
+      - {name: entry_equity_usd, type: DECIMAL(18,2), nulls: 0, distinct: 209, min: 69173608.01, max: 2652219158.93}
+      - {name: realized_proceeds_usd, type: DECIMAL(18,2), nulls: 111, distinct: 98, min: 140279292.45, max: 5508915985.15}
+  - name: fact_fund_cashflow
+    row_count: 814
+    columns:
+      - {name: cashflow_id, type: BIGINT, nulls: 0, distinct: 814, min: 1.0, max: 814.0}
+      - {name: fund_id, type: BIGINT, nulls: 0, distinct: 15, min: 1.0, max: 15.0}
+      - {name: cashflow_date, type: DATE, nulls: 0, distinct: 54, min: 2013-03-31, max: 2026-06-30}
+      - {name: flow_type, type: STRING, nulls: 0, distinct: 2}
+      - {name: amount_usd, type: DECIMAL(18,2), nulls: 0, distinct: 812, min: -2513469089.28, max: 7335019221.24, additivity: "additive (flow)"}
+  - name: fact_fund_nav
+    row_count: 498
+    columns:
+      - {name: fund_id, type: BIGINT, nulls: 0, distinct: 15, min: 1.0, max: 15.0}
+      - {name: snapshot_date, type: DATE, nulls: 0, distinct: 54, min: 2013-03-31, max: 2026-06-30}
+      - {name: cumulative_called_usd, type: DECIMAL(18,2), nulls: 0, distinct: 290, min: 271030976.35, max: 14347284283.04, additivity: "semi-additive (balance; last non-empty over date)"}
+      - {name: cumulative_fees_usd, type: DECIMAL(18,2), nulls: 0, distinct: 337, min: 8750000.0, max: 3129785485.41, additivity: "semi-additive (balance; last non-empty over date)"}
+      - {name: paid_in_capital_usd, type: DECIMAL(18,2), nulls: 0, distinct: 498, min: 279780976.35, max: 16458467554.83, additivity: "semi-additive (balance; last non-empty over date)"}
+      - {name: cumulative_distributed_usd, type: DECIMAL(18,2), nulls: 0, distinct: 317, min: 0.0, max: 30100944424.51, additivity: "semi-additive (balance; last non-empty over date)"}
+      - {name: nav_usd, type: DECIMAL(18,2), nulls: 0, distinct: 496, min: 0.0, max: 27424893132.87, additivity: "semi-additive (balance; last non-empty over date)"}
+      - {name: unfunded_commitment_usd, type: DECIMAL(18,2), nulls: 0, distinct: 310, min: 0.0, max: 14486530910.72, additivity: "semi-additive (balance; last non-empty over date)"}
+  - name: fact_fund_performance
+    row_count: 498
+    columns:
+      - {name: fund_id, type: BIGINT, nulls: 0, distinct: 15, min: 1.0, max: 15.0}
+      - {name: snapshot_date, type: DATE, nulls: 0, distinct: 54, min: 2013-03-31, max: 2026-06-30}
+      - {name: irr_net_pct, type: DOUBLE, nulls: 15, distinct: 421, min: -28.82, max: 25.8, additivity: "semi-additive over time / non-additive across funds"}
+      - {name: irr_gross_pct, type: DOUBLE, nulls: 15, distinct: 427, min: -9.1, max: 46.54, additivity: "semi-additive over time / non-additive across funds"}
+      - {name: moic_gross, type: DOUBLE, nulls: 0, distinct: 415, min: 0.99, max: 4.28, additivity: "ratio (calculated measure)"}
+      - {name: tvpi_net, type: DOUBLE, nulls: 0, distinct: 406, min: 0.96, max: 3.07, additivity: "ratio (calculated measure)"}
+      - {name: dpi_net, type: DOUBLE, nulls: 0, distinct: 283, min: 0.0, max: 2.73, additivity: "ratio (calculated measure)"}
+      - {name: rvpi_net, type: DOUBLE, nulls: 0, distinct: 360, min: 0.0, max: 1.76, additivity: "ratio (calculated measure)"}
+  - name: fact_fund_performance_rollup
+    row_count: 570
+    columns:
+      - {name: rollup_id, type: BIGINT, nulls: 0, distinct: 570, min: 1.0, max: 570.0}
+      - {name: rollup_level, type: STRING, nulls: 0, distinct: 3}
+      - {name: rollup_key, type: STRING, nulls: 0, distinct: 15}
+      - {name: snapshot_date, type: DATE, nulls: 0, distinct: 54, min: 2013-03-31, max: 2026-06-30}
+      - {name: pooled_irr_net_pct, type: DOUBLE, nulls: 15, distinct: 450, min: -17.16, max: 23.09, additivity: "non-additive (precomputed pooled)"}
+      - {name: pooled_irr_gross_pct, type: DOUBLE, nulls: 15, distinct: 446, min: 4.72, max: 38.91, additivity: "non-additive (precomputed pooled)"}
+      - {name: pooled_tvpi_net, type: DOUBLE, nulls: 0, distinct: 448, min: 0.97, max: 3.07, additivity: "ratio (calculated)"}
+      - {name: pooled_dpi_net, type: DOUBLE, nulls: 0, distinct: 338, min: 0.0, max: 2.52, additivity: "ratio (calculated)"}
+      - {name: paid_in_capital_usd, type: DECIMAL(18,2), nulls: 0, distinct: 546, min: 279780976.35, max: 97400369908.98, additivity: "semi-additive (balance)"}
+      - {name: cumulative_distributed_usd, type: DECIMAL(18,2), nulls: 0, distinct: 365, min: 0.0, max: 118712282966.17, additivity: "semi-additive (balance)"}
+      - {name: nav_usd, type: DECIMAL(18,2), nulls: 0, distinct: 546, min: 101.31, max: 102936606230.76, additivity: "semi-additive (balance)"}
+      - {name: n_funds, type: BIGINT, nulls: 0, distinct: 5, min: 1.0, max: 15.0, additivity: "additive (count)"}
+  - name: fact_company_financials
+    row_count: 3725
+    columns:
+      - {name: fin_id, type: BIGINT, nulls: 0, distinct: 3725, min: 1.0, max: 3725.0}
+      - {name: company_id, type: BIGINT, nulls: 0, distinct: 209, min: 1.0, max: 209.0}
+      - {name: snapshot_date, type: DATE, nulls: 0, distinct: 54, min: 2013-03-31, max: 2026-06-30}
+      - {name: revenue_usd, type: DECIMAL(18,2), nulls: 0, distinct: 3725, min: 16026686.6, max: 754113258.61, additivity: "additive (flow)"}
+      - {name: ebitda_usd, type: DECIMAL(18,2), nulls: 0, distinct: 3725, min: 3011817.43, max: 220398299.8, additivity: "additive (flow)"}
+      - {name: operating_profit_usd, type: DECIMAL(18,2), nulls: 0, distinct: 3725, min: 2577965.14, max: 181099713.55, additivity: "additive (flow)"}
+      - {name: net_debt_usd, type: DECIMAL(18,2), nulls: 0, distinct: 3725, min: 22322840.88, max: 2821269192.6, additivity: "semi-additive (balance)"}
+      - {name: ev_ebitda_multiple, type: DOUBLE, nulls: 0, distinct: 1252, min: 8.02, max: 23.71, additivity: "ratio (calculated)"}
+      - {name: enterprise_value_usd, type: DECIMAL(18,2), nulls: 0, distinct: 3725, min: 133724693.95, max: 17537927305.91, additivity: "semi-additive (balance)"}
+      - {name: equity_value_usd, type: DECIMAL(18,2), nulls: 0, distinct: 3725, min: 69225831.15, max: 16618780926.67, additivity: "semi-additive (balance)"}

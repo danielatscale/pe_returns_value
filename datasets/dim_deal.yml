@@ -1,0 +1,44 @@
+unique_name: dim_deal
+object_type: dataset
+label: dim_deal
+description: 'Deal fact (fund <-> company bridge): entry economics, ownership, realized proceeds.'
+connection_id: pe_returns_value_creation_connection
+table: dim_deal
+columns:
+- name: deal_id
+  data_type: long
+- name: fund_id
+  data_type: long
+- name: company_id
+  data_type: long
+- name: entry_date
+  data_type: date
+- name: exit_date
+  data_type: date
+- name: deal_status
+  data_type: string
+- name: ownership_pct
+  data_type: double
+- name: invested_capital_usd
+  data_type: decimal(18,2)
+- name: entry_revenue_usd
+  data_type: decimal(18,2)
+- name: entry_ebitda_usd
+  data_type: decimal(18,2)
+- name: entry_ev_ebitda_multiple
+  data_type: double
+- name: entry_ev_usd
+  data_type: decimal(18,2)
+- name: entry_net_debt_usd
+  data_type: decimal(18,2)
+- name: entry_equity_usd
+  data_type: decimal(18,2)
+- name: realized_proceeds_usd
+  data_type: decimal(18,2)
+- name: realized_gain_usd
+  data_type: decimal(18,2)
+  sql: CASE WHEN deal_status = 'Realized' THEN realized_proceeds_usd - invested_capital_usd ELSE NULL
+    END
+- name: invested_capital_realized_usd
+  data_type: decimal(18,2)
+  sql: CASE WHEN deal_status = 'Realized' THEN invested_capital_usd ELSE NULL END

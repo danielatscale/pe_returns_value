@@ -1,0 +1,10 @@
+unique_name: Entry Enterprise Value
+object_type: metric
+label: Entry Enterprise Value
+description: Enterprise value at entry. Additive across deals.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_deal
+column: entry_ev_usd
+folder: Deal Economics

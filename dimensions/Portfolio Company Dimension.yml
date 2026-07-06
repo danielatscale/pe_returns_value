@@ -1,0 +1,113 @@
+unique_name: Portfolio Company Dimension
+object_type: dimension
+label: Portfolio Company Dimension
+type: standard
+description: Portfolio companies rolled up by sector, geography/region, stage, and status.
+hierarchies:
+- unique_name: Sector Hierarchy
+  label: Sector Hierarchy
+  description: Sector > Company.
+  folder: Company Attributes
+  levels:
+  - unique_name: Sector
+    secondary_attributes:
+    - unique_name: Growth Sector
+      label: Growth Sector
+      description: Whether the sector is a designated growth sector.
+      folder: Company Attributes
+      dataset: dim_sector
+      key_columns:
+      - sector_name
+      name_column: is_growth_sector
+    - unique_name: Typical Entry Margin Pct
+      label: Typical Entry Margin %
+      description: Typical entry EBITDA margin (%) for the sector.
+      folder: Company Attributes
+      dataset: dim_sector
+      key_columns:
+      - sector_name
+      name_column: typical_entry_margin_pct
+  - unique_name: Company
+- unique_name: Geography Hierarchy
+  label: Geography Hierarchy
+  description: Region > Geography > Company.
+  folder: Company Attributes
+  levels:
+  - unique_name: Region
+  - unique_name: Geography
+  - unique_name: Company
+- unique_name: Stage Hierarchy
+  label: Stage Hierarchy
+  description: Stage > Company.
+  folder: Company Attributes
+  levels:
+  - unique_name: Stage
+  - unique_name: Company
+- unique_name: Status Hierarchy
+  label: Status Hierarchy
+  description: Company status > Company.
+  folder: Company Attributes
+  levels:
+  - unique_name: Company Status
+  - unique_name: Company
+level_attributes:
+- unique_name: Company
+  label: Company
+  description: Portfolio company.
+  dataset: dim_portfolio_company
+  is_unique_key: true
+  key_columns:
+  - company_id
+  name_column: company_name
+- unique_name: Sector
+  label: Sector
+  description: Sector / area of focus.
+  dataset: dim_sector
+  is_unique_key: true
+  key_columns:
+  - sector_name
+  name_column: sector_name
+- unique_name: Geography
+  label: Geography
+  description: Company geography.
+  dataset: dim_geography
+  is_unique_key: true
+  key_columns:
+  - geography_name
+  name_column: geography_name
+- unique_name: Region
+  label: Region
+  description: Region (Americas / EMEA / APAC).
+  dataset: dim_geography
+  key_columns:
+  - region
+  name_column: region
+- unique_name: Stage
+  label: Stage
+  description: Deal stage (Growth / Buyout / Late Stage / Platform / Add-on).
+  dataset: dim_portfolio_company
+  key_columns:
+  - stage
+  name_column: stage
+- unique_name: Company Status
+  label: Company Status
+  description: Company status (Active / Realized).
+  dataset: dim_portfolio_company
+  key_columns:
+  - company_status
+  name_column: company_status
+relationships:
+- from:
+    dataset: dim_portfolio_company
+    join_columns:
+    - sector_name
+  to:
+    level: Sector
+  type: snowflake
+- from:
+    dataset: dim_portfolio_company
+    join_columns:
+    - geography_name
+  to:
+    level: Geography
+  type: snowflake

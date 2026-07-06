@@ -1,0 +1,7 @@
+unique_name: Value Creation (Equity)
+object_type: metric_calc
+label: Value Creation (Equity)
+description: 'Equity value created since entry: current equity minus entry equity.'
+expression: ([Measures].[Equity Value] - [Measures].[Entry Equity])
+format: $#,##0
+folder: Value Creation

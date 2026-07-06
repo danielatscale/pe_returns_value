@@ -1,0 +1,14 @@
+unique_name: Net IRR
+object_type: metric
+label: Net IRR
+description: Net IRR-to-date (%). Semi-additive over time; use pooled metrics across funds.
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_fund_performance
+column: irr_net_pct
+folder: Fund Performance
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_date

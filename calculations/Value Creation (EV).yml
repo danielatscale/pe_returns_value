@@ -1,0 +1,7 @@
+unique_name: Value Creation (EV)
+object_type: metric_calc
+label: Value Creation (EV)
+description: 'Enterprise value created since entry: current EV minus entry EV.'
+expression: ([Measures].[Enterprise Value] - [Measures].[Entry Enterprise Value])
+format: $#,##0
+folder: Value Creation

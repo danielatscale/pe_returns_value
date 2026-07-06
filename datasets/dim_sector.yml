@@ -1,0 +1,13 @@
+unique_name: dim_sector
+object_type: dataset
+label: dim_sector
+description: Sector reference (areas of focus) with growth flag and typical entry margin.
+connection_id: pe_returns_value_creation_connection
+table: dim_sector
+columns:
+- name: sector_name
+  data_type: string
+- name: is_growth_sector
+  data_type: boolean
+- name: typical_entry_margin_pct
+  data_type: double

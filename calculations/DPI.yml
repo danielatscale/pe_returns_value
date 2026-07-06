@@ -1,0 +1,7 @@
+unique_name: DPI
+object_type: metric_calc
+label: DPI
+description: 'Distributions to paid-in: distributed / paid-in capital.'
+expression: ([Measures].[Cumulative Distributed] / [Measures].[Paid-In Capital])
+format: '#,##0.00'
+folder: Fund Ratios

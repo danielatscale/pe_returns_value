@@ -1,0 +1,9 @@
+unique_name: pe_returns_value_creation_catalog
+object_type: catalog
+label: PE Fund Returns & Value Creation
+version: 1.7
+description: Semantic layer for private-equity fund returns (IRR, MOIC, TVPI, DPI, RVPI), capital calls
+  and distributions, NAV, and operating value creation inside portfolio companies. Two-grain star schema
+  over quarter-end snapshots.
+aggressive_agg_promotion: false
+build_speculative_aggs: false

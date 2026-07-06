@@ -1,0 +1,14 @@
+unique_name: Net Debt
+object_type: metric
+label: Net Debt
+description: 'Net debt balance. Balance: semi-additive (last non-empty over date).'
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: fact_company_financials
+column: net_debt_usd
+folder: Company Financials
+semi_additive:
+  position: last
+  relationships:
+  - fact_company_financials_date

@@ -1,0 +1,224 @@
+unique_name: pe_returns_value_creation
+object_type: model
+label: PE Fund Returns & Value Creation
+description: 'Two-grain star: fund-level returns/cash-flows/NAV and portfolio-company financials, bridged
+  by deals. Answers fund-return and operating value-creation questions over quarterly snapshots.'
+visible: true
+relationships:
+- unique_name: dim_fund_fund
+  from:
+    dataset: dim_fund
+    join_columns:
+    - fund_id
+  to:
+    dimension: Fund Dimension
+    level: Fund
+- unique_name: fact_fund_cashflow_fund
+  from:
+    dataset: fact_fund_cashflow
+    join_columns:
+    - fund_id
+  to:
+    dimension: Fund Dimension
+    level: Fund
+- unique_name: fact_fund_cashflow_date
+  from:
+    dataset: fact_fund_cashflow
+    join_columns:
+    - cashflow_date
+  to:
+    dimension: Date Dimension
+    level: Quarter
+- unique_name: fact_fund_nav_fund
+  from:
+    dataset: fact_fund_nav
+    join_columns:
+    - fund_id
+  to:
+    dimension: Fund Dimension
+    level: Fund
+- unique_name: fact_fund_nav_date
+  from:
+    dataset: fact_fund_nav
+    join_columns:
+    - snapshot_date
+  to:
+    dimension: Date Dimension
+    level: Quarter
+- unique_name: fact_fund_performance_fund
+  from:
+    dataset: fact_fund_performance
+    join_columns:
+    - fund_id
+  to:
+    dimension: Fund Dimension
+    level: Fund
+- unique_name: fact_fund_performance_date
+  from:
+    dataset: fact_fund_performance
+    join_columns:
+    - snapshot_date
+  to:
+    dimension: Date Dimension
+    level: Quarter
+- unique_name: fact_fund_performance_rollup_date
+  from:
+    dataset: fact_fund_performance_rollup
+    join_columns:
+    - snapshot_date
+  to:
+    dimension: Date Dimension
+    level: Quarter
+- unique_name: fact_company_financials_company
+  from:
+    dataset: fact_company_financials
+    join_columns:
+    - company_id
+  to:
+    dimension: Portfolio Company Dimension
+    level: Company
+- unique_name: fact_company_financials_date
+  from:
+    dataset: fact_company_financials
+    join_columns:
+    - snapshot_date
+  to:
+    dimension: Date Dimension
+    level: Quarter
+- unique_name: dim_deal_fund
+  from:
+    dataset: dim_deal
+    join_columns:
+    - fund_id
+  to:
+    dimension: Fund Dimension
+    level: Fund
+- unique_name: dim_deal_company
+  from:
+    dataset: dim_deal
+    join_columns:
+    - company_id
+  to:
+    dimension: Portfolio Company Dimension
+    level: Company
+- unique_name: dim_deal_entry_date
+  from:
+    dataset: dim_deal
+    join_columns:
+    - entry_date
+  to:
+    dimension: Date Dimension
+    level: Quarter
+  role_play: "Entry {0}"
+- unique_name: dim_deal_exit_date
+  from:
+    dataset: dim_deal
+    join_columns:
+    - exit_date
+  to:
+    dimension: Date Dimension
+    level: Quarter
+  role_play: "Exit {0}"
+dimensions:
+- Rollup Dimension
+metrics:
+- unique_name: Capital Called
+  folder: Capital Flows
+- unique_name: Distributions
+  folder: Capital Flows
+- unique_name: Net Cash Flow
+  folder: Capital Flows
+- unique_name: Cumulative Called Capital
+  folder: Fund Balances
+- unique_name: Cumulative Fees
+  folder: Fund Balances
+- unique_name: Paid-In Capital
+  folder: Fund Balances
+- unique_name: Cumulative Distributed
+  folder: Fund Balances
+- unique_name: NAV
+  folder: Fund Balances
+- unique_name: Unfunded Commitment
+  folder: Fund Balances
+- unique_name: Net IRR
+  folder: Fund Performance
+- unique_name: Gross IRR
+  folder: Fund Performance
+- unique_name: MOIC (Reported)
+  folder: Fund Performance
+- unique_name: TVPI (Reported)
+  folder: Fund Performance
+- unique_name: DPI (Reported)
+  folder: Fund Performance
+- unique_name: RVPI (Reported)
+  folder: Fund Performance
+- unique_name: Pooled Net IRR
+  folder: Pooled Returns
+- unique_name: Pooled Gross IRR
+  folder: Pooled Returns
+- unique_name: Pooled TVPI
+  folder: Pooled Returns
+- unique_name: Pooled DPI
+  folder: Pooled Returns
+- unique_name: Number of Funds
+  folder: Pooled Returns
+- unique_name: Revenue
+  folder: Company Financials
+- unique_name: EBITDA
+  folder: Company Financials
+- unique_name: Operating Profit
+  folder: Company Financials
+- unique_name: Net Debt
+  folder: Company Financials
+- unique_name: Enterprise Value
+  folder: Company Financials
+- unique_name: Equity Value
+  folder: Company Financials
+- unique_name: EV to EBITDA Multiple (Reported)
+  folder: Company Financials
+- unique_name: Committed Capital
+  folder: Capital Flows
+- unique_name: Invested Capital
+  folder: Deal Economics
+- unique_name: Realized Proceeds
+  folder: Deal Economics
+- unique_name: Realized Gain
+  folder: Deal Economics
+- unique_name: Invested Capital Realized
+  folder: Deal Economics
+- unique_name: Entry Revenue
+  folder: Deal Economics
+- unique_name: Entry EBITDA
+  folder: Deal Economics
+- unique_name: Entry Enterprise Value
+  folder: Deal Economics
+- unique_name: Entry Net Debt
+  folder: Deal Economics
+- unique_name: Entry Equity
+  folder: Deal Economics
+- unique_name: TVPI
+  folder: Fund Ratios
+- unique_name: DPI
+  folder: Fund Ratios
+- unique_name: RVPI
+  folder: Fund Ratios
+- unique_name: DPI Share of TVPI
+  folder: Fund Ratios
+- unique_name: Realized MOIC
+  folder: Deal Economics
+- unique_name: Value Creation (EV)
+  folder: Value Creation
+- unique_name: Value Creation (Equity)
+  folder: Value Creation
+- unique_name: Revenue Prior Year
+  folder: Time Intelligence
+- unique_name: Revenue YoY Growth %
+  folder: Time Intelligence
+- unique_name: EBITDA Prior Year
+  folder: Time Intelligence
+- unique_name: EBITDA YoY Growth %
+  folder: Time Intelligence
+- unique_name: NAV Prior Year
+  folder: Time Intelligence
+- unique_name: NAV YoY Growth %
+  folder: Time Intelligence

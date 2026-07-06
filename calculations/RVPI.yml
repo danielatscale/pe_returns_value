@@ -1,0 +1,7 @@
+unique_name: RVPI
+object_type: metric_calc
+label: RVPI
+description: 'Residual value to paid-in: NAV / paid-in capital.'
+expression: ([Measures].[NAV] / [Measures].[Paid-In Capital])
+format: '#,##0.00'
+folder: Fund Ratios

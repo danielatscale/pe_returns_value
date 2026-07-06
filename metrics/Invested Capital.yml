@@ -1,0 +1,10 @@
+unique_name: Invested Capital
+object_type: metric
+label: Invested Capital
+description: Capital invested across deals. Additive across deals.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_deal
+column: invested_capital_usd
+folder: Deal Economics

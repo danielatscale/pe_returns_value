@@ -1,0 +1,23 @@
+unique_name: dim_fund
+object_type: dataset
+label: dim_fund
+description: 'Fund master: vintage, strategy, geography focus, committed capital, status.'
+connection_id: pe_returns_value_creation_connection
+table: dim_fund
+columns:
+- name: fund_id
+  data_type: long
+- name: fund_name
+  data_type: string
+- name: vintage_year
+  data_type: long
+- name: strategy
+  data_type: string
+- name: geography_focus
+  data_type: string
+- name: committed_capital_usd
+  data_type: decimal(18,2)
+- name: inception_date
+  data_type: date
+- name: fund_status
+  data_type: string

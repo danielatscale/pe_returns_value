@@ -1,0 +1,8 @@
+unique_name: NAV Prior Year
+object_type: metric_calc
+label: NAV Prior Year
+description: NAV for the same quarter one year prior.
+expression: CASE WHEN ISEMPTY([Measures].[NAV]) THEN NULL ELSE (ParallelPeriod([Date Dimension].[Date
+  Hierarchy].[Year], 1, [Date Dimension].[Date Hierarchy].CurrentMember), [Measures].[NAV]) END
+format: $#,##0
+folder: Time Intelligence

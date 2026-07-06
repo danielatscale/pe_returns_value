@@ -1,0 +1,6 @@
+unique_name: pe_returns_value_creation_connection
+object_type: connection
+label: PE Fund Returns & Value Creation Connection
+as_connection: Databricks
+database: se_library
+schema: pe_returns_value_creation

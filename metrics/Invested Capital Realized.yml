@@ -1,0 +1,10 @@
+unique_name: Invested Capital Realized
+object_type: metric
+label: Invested Capital Realized
+description: Invested capital on realized deals only. Additive across deals.
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0
+dataset: dim_deal
+column: invested_capital_realized_usd
+folder: Deal Economics

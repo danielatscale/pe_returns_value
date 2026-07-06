@@ -1,0 +1,14 @@
+unique_name: EV to EBITDA Multiple (Reported)
+object_type: metric
+label: EV to EBITDA Multiple (Reported)
+description: Materialized EV/EBITDA multiple. Semi-additive over time.
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_company_financials
+column: ev_ebitda_multiple
+folder: Company Financials
+semi_additive:
+  position: last
+  relationships:
+  - fact_company_financials_date

@@ -1,0 +1,23 @@
+unique_name: fact_fund_cashflow
+object_type: dataset
+label: fact_fund_cashflow
+description: Dated net LP cash flows (calls negative, distributions positive). Additive flow.
+connection_id: pe_returns_value_creation_connection
+table: fact_fund_cashflow
+columns:
+- name: cashflow_id
+  data_type: long
+- name: fund_id
+  data_type: long
+- name: cashflow_date
+  data_type: date
+- name: flow_type
+  data_type: string
+- name: amount_usd
+  data_type: decimal(18,2)
+- name: capital_call_usd
+  data_type: decimal(18,2)
+  sql: CASE WHEN flow_type = 'Capital Call' THEN -amount_usd ELSE 0 END
+- name: distribution_usd
+  data_type: decimal(18,2)
+  sql: CASE WHEN flow_type = 'Distribution' THEN amount_usd ELSE 0 END

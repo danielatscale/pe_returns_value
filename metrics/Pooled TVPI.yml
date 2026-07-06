@@ -1,0 +1,14 @@
+unique_name: Pooled TVPI
+object_type: metric
+label: Pooled TVPI
+description: Pooled net TVPI (multiple) for the rollup member.
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'
+dataset: fact_fund_performance_rollup
+column: pooled_tvpi_net
+folder: Pooled Returns
+semi_additive:
+  position: last
+  relationships:
+  - fact_fund_performance_rollup_date

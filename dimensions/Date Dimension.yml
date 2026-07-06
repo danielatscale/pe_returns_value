@@ -1,0 +1,36 @@
+unique_name: Date Dimension
+object_type: dimension
+label: Date Dimension
+type: time
+description: 'Quarterly calendar: Year > Quarter over quarter-end snapshots.'
+hierarchies:
+- unique_name: Date Hierarchy
+  label: Date Hierarchy
+  description: Calendar Year > Quarter.
+  levels:
+  - unique_name: Year
+  - unique_name: Quarter
+    parallel_periods:
+    - key_columns:
+      - prior_year_num
+      level: Year
+level_attributes:
+- unique_name: Year
+  label: Year
+  description: Calendar year.
+  dataset: dim_date
+  key_columns:
+  - year_num
+  name_column: year_num
+  sort_column: year_num
+  time_unit: year
+- unique_name: Quarter
+  label: Quarter
+  description: Calendar quarter (e.g. 2019-Q3); leaf of the Date hierarchy.
+  dataset: dim_date
+  is_unique_key: true
+  key_columns:
+  - date_id
+  name_column: quarter_name
+  sort_column: year_quarter
+  time_unit: quarter

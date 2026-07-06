@@ -1,0 +1,31 @@
+unique_name: fact_fund_performance_rollup
+object_type: dataset
+label: fact_fund_performance_rollup
+description: Precomputed pooled IRR/TVPI/DPI by Firm / Vintage / Strategy per quarter.
+connection_id: pe_returns_value_creation_connection
+table: fact_fund_performance_rollup
+columns:
+- name: rollup_id
+  data_type: long
+- name: rollup_level
+  data_type: string
+- name: rollup_key
+  data_type: string
+- name: snapshot_date
+  data_type: date
+- name: pooled_irr_net_pct
+  data_type: double
+- name: pooled_irr_gross_pct
+  data_type: double
+- name: pooled_tvpi_net
+  data_type: double
+- name: pooled_dpi_net
+  data_type: double
+- name: paid_in_capital_usd
+  data_type: decimal(18,2)
+- name: cumulative_distributed_usd
+  data_type: decimal(18,2)
+- name: nav_usd
+  data_type: decimal(18,2)
+- name: n_funds
+  data_type: long
